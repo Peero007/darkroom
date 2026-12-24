@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#14161b">
 <title>Darkroom photo editor</title>
 <meta name="claude:search" content="A photo editor in the browser with stackable radial, linear, brush, lasso and subject masks, colour grading, a colour mixer, tone curve, healing and cloning. Open a photo, edit any part of it and save a JPEG or cutout PNG. A compact take on Lightroom-style editing.">
@@ -443,4 +446,5 @@ async function forget(){autosave=false;try{await store('readwrite',o=>o.clear())
 (async()=>{try{const f=await store('readonly',o=>o.get('files'));if(!f||!f.length||docs.length)return;const box=$('resume'),p=document.createElement('p');p.textContent='You have a saved session with '+f.length+' photo(s). Opening new photos replaces it.';box.append(p);btn(box,'Resume session',resume,true)}catch{}})();
 setInterval(saveSession,2000);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession()});
 new ResizeObserver(fit).observe($('stage'));ui();dl={direct:true,async save({filename,data}){const l=document.createElement('a');l.href=URL.createObjectURL(data);l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),10000)}};ui();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
