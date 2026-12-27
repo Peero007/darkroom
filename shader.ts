@@ -1,4 +1,3 @@
-// @ts-nocheck: moved unchanged from the single-file app; type it next.
 const FS=`precision highp float;varying vec2 uv;uniform sampler2D cur,src,wide,mid,fine,mask,lo,los;uniform float fsl,fsh,lutN,lutA;
 uniform float copy,useMask,amt,smoothA,blurA,shp,cla,expo,con,hi,sh,temp,tint,sat,vib,bal,vig,grain,c0,c1,c2,c3,c4,useMix;uniform vec3 gs,gm,gh,mx3[9];uniform float H9[9],nr,cnr,lk,lca,lv,gsz,wh,bk,dz,tex;uniform vec3 p0,p1,p2,p3,p4;
 float pw(float x,float a,float b,float c,float d,float e){float q=clamp(x,0.,255.)/63.75;return q<1.?mix(a,b,q):q<2.?mix(b,c,q-1.):q<3.?mix(c,d,q-2.):mix(d,e,q-3.);}
