@@ -1,3 +1,9 @@
 # Darkroom
 
-An installable browser photo editor. Static site, no build step. Deploy on Vercel with the "Other" preset.
+Photo editor built with Vite and TypeScript.
+
+    npm install
+    npm run dev
+    npm run build
+
+Next steps: type and split main.ts, then move the interface to React.
